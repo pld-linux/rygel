@@ -8,16 +8,18 @@
 Summary:	Rygel - collection of DLNA (UPnP AV) services
 Summary(pl.UTF-8):	Rygel - zbiór usług DLNA (UPnP AV)
 Name:		rygel
-Version:	45.2
+Version:	46.1
 Release:	1
 License:	LGPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/rygel/45/%{name}-%{version}.tar.xz
-# Source0-md5:	87907ab78061d0b08f777e5d49df262d
+Source0:	https://download.gnome.org/sources/rygel/46/%{name}-%{version}.tar.xz
+# Source0-md5:	60426ae9663b3421469bb1c7f8c140c7
 Patch0:		gtk-doc.patch
 Patch1:		%{name}-pc.patch
 URL:		https://gnome.pages.gitlab.gnome.org/rygel/
 BuildRequires:	docbook-style-xsl-nons
+# rst2man
+BuildRequires:	docutils
 BuildRequires:	gdk-pixbuf2-devel >= 2.0
 BuildRequires:	gettext-tools >= 0.19.7
 BuildRequires:	glib2-devel >= 1:2.62
@@ -39,9 +41,11 @@ BuildRequires:	libsoup3-devel >= 3.2.0
 BuildRequires:	libunistring-devel
 BuildRequires:	libxml2-devel >= 1:2.7
 BuildRequires:	libxslt-progs
-BuildRequires:	meson >= 0.59.0
+BuildRequires:	meson >= 1.8.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
+BuildRequires:	python3 >= 1:3
+BuildRequires:	python3-PyYAML
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	sqlite3-devel >= 3.5
@@ -60,12 +64,12 @@ BuildRequires:	xz
 Requires(post,postun):	/sbin/ldconfig
 Requires(post,postun):	gtk-update-icon-cache
 Requires(post,postun):	hicolor-icon-theme
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	gstreamer >= 1.20
-Requires:	gstreamer-editing-services >= 1.16
-Requires:	gtk4 >= 4.14
-Requires:	gupnp-dlna >= 0.9.4
-Requires:	gupnp-dlna-gst >= 0.9.4
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	gstreamer%{?_isa} >= 1.20
+Requires:	gstreamer-editing-services%{?_isa} >= 1.16
+Requires:	gtk4%{?_isa} >= 4.14
+Requires:	gupnp-dlna%{?_isa} >= 0.9.4
+Requires:	gupnp-dlna-gst%{?_isa} >= 0.9.4
 Requires:	systemd-units >= 38
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -81,15 +85,15 @@ zaimplementowany poprzez mechanizm wtyczek.
 Summary:	Rygel shared libraries
 Summary(pl.UTF-8):	Biblioteki współdzielone Rygela
 Group:		Libraries
-Requires:	glib2 >= 1:2.62
-Requires:	gssdp1.6 >= 1.5.0
-Requires:	gupnp-av >= 0.14.1
-Requires:	gupnp1.6 >= 1.5.2
-Requires:	libgee >= 0.8.0
-Requires:	libmediaart2 >= 0.7.0
-Requires:	libsoup3 >= 3.2.0
-Requires:	libxml2 >= 1:2.7
-Requires:	sqlite3 >= 3.5
+Requires:	glib2%{?_isa} >= 1:2.62
+Requires:	gssdp1.6%{?_isa} >= 1.5.0
+Requires:	gupnp-av%{?_isa} >= 0.14.1
+Requires:	gupnp1.6%{?_isa} >= 1.5.2
+Requires:	libgee%{?_isa} >= 0.8.0
+Requires:	libmediaart2%{?_isa} >= 0.7.0
+Requires:	libsoup3%{?_isa} >= 3.2.0
+Requires:	libxml2%{?_isa} >= 1:2.7
+Requires:	sqlite3%{?_isa} >= 3.5
 Conflicts:	rygel < 0.32
 
 %description libs
@@ -102,11 +106,11 @@ Biblioteki współdzielone Rygela.
 Summary:	Rygel header files
 Summary(pl.UTF-8):	Pliki nagłówkowe bibliotek Rygel
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.62
-Requires:	gstreamer-devel >= 1.20
-Requires:	gupnp-av-devel >= 0.14.1
-Requires:	libgee-devel >= 0.8.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.62
+Requires:	gstreamer-devel%{?_isa} >= 1.20
+Requires:	gupnp-av-devel%{?_isa} >= 0.14.1
+Requires:	libgee-devel%{?_isa} >= 0.8.0
 
 %description devel
 Rygel header files.
@@ -147,7 +151,7 @@ API języka Vala do bibliotek Rygel.
 Summary:	Plugins for the Rygel media server
 Summary(pl.UTF-8):	Wtyczki dla serwera mediów Rygel
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description plugins
 Plugins for the Rygel UPnP/DLNA media server.
@@ -159,8 +163,8 @@ Wtyczki dla serwera mediów UPnP/DLNA Rygel
 Summary:	Localsearch plugin for the Rygel media server
 Summary(pl.UTF-8):	Wtyczka localsearch dla serwera mediów Rygel
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	tinysparql-libs >= 3.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	tinysparql-libs%{?_isa} >= 3.0
 Obsoletes:	rygel-plugin-tracker < 0.43
 Obsoletes:	rygel-plugin-tracker3 < 45
 
@@ -242,8 +246,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/rygel-2.8/plugins/mpris.plugin
 %{_libdir}/rygel-2.8/plugins/librygel-playbin.so
 %{_libdir}/rygel-2.8/plugins/playbin.plugin
-%{_libdir}/rygel-2.8/plugins/librygel-ruih.so
-%{_libdir}/rygel-2.8/plugins/ruih.plugin
 
 %files plugin-localsearch
 %defattr(644,root,root,755)
@@ -260,8 +262,6 @@ rm -rf $RPM_BUILD_ROOT
 %ghost %{_libdir}/librygel-renderer-2.8.so.0
 %{_libdir}/librygel-renderer-gst-2.8.so.*.*.*
 %ghost %{_libdir}/librygel-renderer-gst-2.8.so.0
-%{_libdir}/librygel-ruih-2.8.so.*.*.*
-%ghost %{_libdir}/librygel-ruih-2.8.so.0
 %{_libdir}/librygel-server-2.8.so.*.*.*
 %ghost %{_libdir}/librygel-server-2.8.so.0
 %{_libdir}/girepository-1.0/RygelCore-2.8.typelib
@@ -275,7 +275,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/librygel-db-2.8.so
 %{_libdir}/librygel-renderer-2.8.so
 %{_libdir}/librygel-renderer-gst-2.8.so
-%{_libdir}/librygel-ruih-2.8.so
 %{_libdir}/librygel-server-2.8.so
 %{_datadir}/gir-1.0/RygelCore-2.8.gir
 %{_datadir}/gir-1.0/RygelRenderer-2.8.gir
@@ -286,12 +285,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/rygel-2.8/rygel-db.h
 %{_includedir}/rygel-2.8/rygel-renderer-gst.h
 %{_includedir}/rygel-2.8/rygel-renderer.h
-%{_includedir}/rygel-2.8/rygel-ruih.h
 %{_includedir}/rygel-2.8/rygel-server.h
 %{_pkgconfigdir}/rygel-core-2.8.pc
 %{_pkgconfigdir}/rygel-renderer-2.8.pc
 %{_pkgconfigdir}/rygel-renderer-gst-2.8.pc
-%{_pkgconfigdir}/rygel-ruih-2.8.pc
 %{_pkgconfigdir}/rygel-server-2.8.pc
 
 %files -n vala-rygel
@@ -304,8 +301,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/vala/vapi/rygel-renderer-2.8.vapi
 %{_datadir}/vala/vapi/rygel-renderer-gst-2.8.deps
 %{_datadir}/vala/vapi/rygel-renderer-gst-2.8.vapi
-%{_datadir}/vala/vapi/rygel-ruih-2.8.deps
-%{_datadir}/vala/vapi/rygel-ruih-2.8.vapi
 %{_datadir}/vala/vapi/rygel-server-2.8.deps
 %{_datadir}/vala/vapi/rygel-server-2.8.vapi
 

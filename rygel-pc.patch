@@ -27,16 +27,6 @@
 -Requires: gupnp-av-1.0 gee-0.8 gstreamer-1.0 rygel-core-2.8
 +Requires: gupnp-av-1.0 gstreamer-1.0 rygel-core-2.8 glib-2.0
  Requires.Private: gmodule-2.0
---- rygel-0.42.3/rygel-ruih-2.8.pc.in.orig	2023-04-22 20:51:10.000000000 +0200
-+++ rygel-0.42.3/rygel-ruih-2.8.pc.in	2023-05-13 15:24:29.463716864 +0200
-@@ -8,5 +8,5 @@ Description: GNOME (Mobile) UPnP/DLNA RU
- Version: @VERSION@
- Libs: -L${libdir} -lrygel-ruih-2.8
- Cflags: -I${includedir}/rygel-2.8
--Requires: gupnp-av-1.0 gee-0.8 rygel-core-2.8
--Requires.Private: gmodule-2.0
-+Requires: gupnp-av-1.0 gee-0.8 rygel-core-2.8 libxml-2.0 glib-2.0
-+Requires.Private: gmodule-2.0 gio-2.0
 --- rygel-0.42.3/rygel-server-2.8.pc.in.orig	2023-04-22 20:51:10.000000000 +0200
 +++ rygel-0.42.3/rygel-server-2.8.pc.in	2023-05-13 15:25:44.736642409 +0200
 @@ -11,5 +11,5 @@ Description: GNOME (Mobile) UPnP/DLNA Me
